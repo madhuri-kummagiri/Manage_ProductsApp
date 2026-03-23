@@ -1,0 +1,68 @@
+<mvc:View
+    controllerName="demo.manageproducts.controller.detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+     xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+
+    <Page id="detailPage" showNavButton="true" navButtonPress=".onNavBack">
+
+       
+        <ObjectHeader  title="{name}" number="{stock} PC" >
+        <ObjectAttribute text="ProductID: {productId}" />
+        <ObjectAttribute text="Price:{price} EUR" />
+        <statuses>
+                <ProgressIndicator percentValue="{stock}" 
+                showValue="false" width="10rem" state="{path:'stock', formatter:'.formatter.stockState'}">
+                </ProgressIndicator>
+        </statuses>
+        </ObjectHeader>
+        <VBox class="sapUiSmallMargin">
+              <f:SimpleForm id="SimpleFormDisplay354"
+			editable="false"
+			layout="ResponsiveGridLayout"
+			title="Supplier Info"
+			labelSpanXL="3"
+			labelSpanL="3"
+			labelSpanM="3"
+			labelSpanS="12"
+			adjustLabelSpan="false"
+			emptySpanXL="4"
+			emptySpanL="4"
+			emptySpanM="4"
+			emptySpanS="0"
+			columnsXL="1"
+			columnsL="1"
+			columnsM="1"
+			singleContainerFullSize="false" >
+			<f:content>
+				<Label text="Name" />
+				<Text id="nameText" text="{name}" />
+				<Label text="Address" />
+				<Text text="{address} " />
+				<Label text="ZIP Code/City" />
+				<Text text="{zipcode}/{city} " />
+				<Label text="Country" />
+				<Text id="countryText" text="{country}" />
+			</f:content>
+		</f:SimpleForm>
+        </VBox>
+        <VBox >
+			<Panel
+                    backgroundDesign="Transparent"
+                    headerText="{ObjectCommentsTabTitle}">
+                    <content>
+                        <FeedInput post=".onPost"/>
+                        <List
+                            id="idCommentsList"
+                            noDataText="{i18n>ObjectCommentNoData}"
+                            showSeparators="Inner"
+                            >
+                            
+                        </List>
+                    </content>
+                </Panel>
+
+        </VBox>
+    </Page>
+</mvc:View>
